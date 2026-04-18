@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SABLE — Digital Couture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-brand">SABLE</div>
+    <div class="loader-progress"><div class="loader-bar"></div></div>
+    <div class="loader-sub">Digital Couture · SS 2025</div>
+  </div>
+
+  <!-- CURSOR -->
+  <div id="cursor">
+    <div class="cur-ring"></div>
+    <div class="cur-dot"></div>
+    <div class="cur-label"></div>
+  </div>
+
+  <!-- GRAIN OVERLAY -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toasts"></div>
+
+  <!-- ══ NAV ══════════════════════════════════════════ -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">SABLE</a>
+    <ul class="nav-links">
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#lookbook">Lookbook</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#vault">The Vault</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-icon" id="searchBtn" aria-label="Search">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-icon" id="wishlistBtn" aria-label="Wishlist" style="position:relative;">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="cart-badge" id="wishlistBadge" style="display:none;background:var(--silver);">0</span>
+      </button>
+      <button class="nav-icon" id="cartBtn" aria-label="Cart">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-bg">
+      <!-- Video background — plays on scroll into view; falls back to image -->
+      <video id="heroVideo" class="hero-bg-video" muted loop playsinline preload="none">
+        <source src="https://videos.pexels.com/video-files/4057448/4057448-hd_1280_720_25fps.mp4" type="video/mp4">
+      </video>
+      <img src="images/sable_lookbook_5.png" alt="" class="hero-bg-img" id="heroBgImg">
+      <div class="hero-overlay"></div>
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-season hi">SS 2025</div>
+      <h1 class="hero-brand hi">SABLE</h1>
+      <p class="hero-tagline hi">Dressed in Darkness.<br><em>Defined by Light.</em></p>
+      <div class="hero-ctas hi">
+        <a href="#shop" class="btn-primary mag-btn">Enter Collection
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#vault" class="btn-ghost mag-btn">The Vault</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+    <div class="hero-badge hi">
+      <span>New</span><span>Collection</span>
+    </div>
+  </section>
+
+  <!-- ══ TICKER ════════════════════════════════════════ -->
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Digital Couture</span><i>✦</i>
+      <span>Free Global Shipping</span><i>✦</i>
+      <span>Members-Only Drops</span><i>✦</i>
+      <span>Handcrafted Excellence</span><i>✦</i>
+      <span>SS 2025 Collection Live</span><i>✦</i>
+      <span>Sustainable Materials</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ══ BENTO GRID ════════════════════════════════════ -->
+  <section id="collections" class="section">
+    <div class="section-header reveal">
+      <div class="label-tag">Collections</div>
+      <h2 class="section-title">The <em>Curated</em> Edit</h2>
+    </div>
+    <div class="bento-grid reveal">
+
+      <div class="bento-card b-hero" data-name="Noir Trench Coat" data-price="52000">
+        <div class="bento-bg" style="background:linear-gradient(160deg,#1c0f08 0%,#080508 100%)">
+          <img src="images/sable_lookbook_1.png" alt="Noir Trench Coat" loading="lazy">
+        </div>
+        <div class="bento-shine"></div>
+        <div class="bento-tag">New Arrival</div>
+        <div class="bento-info">
+          <div class="bento-name">Noir Trench Coat</div>
+          <div class="bento-price">₹52,000</div>
+        </div>
+        <button class="bento-quick" data-id="101" data-name="Noir Trench Coat" data-price="52000" data-color="#1c0f08">+</button>
+      </div>
+
+      <div class="bento-card b-quote">
+        <div class="quote-glyph">"</div>
+        <blockquote>Fashion is the armor to survive the reality of everyday life.</blockquote>
+        <cite>— Bill Cunningham</cite>
+      </div>
+
+      <div class="bento-card b-stats">
+        <div class="stat-row"><span class="sn" data-target="14">0</span><sup>K+</sup><div class="sl">Global Clients</div></div>
+        <div class="stat-row"><span class="sn" data-target="8">0</span><sup>yrs</sup><div class="sl">Mastery</div></div>
+        <div class="stat-row"><span class="sn" data-target="62">0</span><sup>+</sup><div class="sl">Rare Fabrics</div></div>
+      </div>
+
+      <div class="bento-card b-product" data-name="Rose Gold Evening Gown" data-price="78000">
+        <div class="bento-bg" style="background:linear-gradient(150deg,#2a1410 0%,#0e0808 100%)">
+          <img src="images/sable_lookbook_2.png" alt="Rose Gold Evening Gown" loading="lazy">
+        </div>
+        <div class="bento-shine"></div>
+        <div class="bento-tag vault-tag">Vault Drop</div>
+        <div class="bento-info">
+          <div class="bento-name">Rose Gold Evening Gown</div>
+          <div class="bento-price">₹78,000</div>
+        </div>
+        <button class="bento-quick" data-id="102" data-name="Rose Gold Evening Gown" data-price="78000" data-color="#2a1410">+</button>
+      </div>
+
+      <div class="bento-card b-wide">
+        <div class="bento-bg" style="background:linear-gradient(110deg,#101018 0%,#0e0a08 60%,#14080a 100%)">
+          <img src="images/sable_coat.png" alt="Obsidian Collection" loading="lazy">
+        </div>
+        <div class="bwide-text">
+          <div class="label-tag">This Season</div>
+          <div class="bwide-heading">Obsidian<br>Collection</div>
+        </div>
+        <div class="bwide-arrow">→</div>
+      </div>
+
+      <div class="bento-card b-accent">
+        <div class="acc-glyph">◈</div>
+        <div class="acc-text">Members<br>Only Access</div>
+        <a href="#vault" class="acc-link">Join →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ LOOKBOOK (HORIZONTAL SCROLL) ═════════════════ -->
+  <div class="lookbook-wrap" id="lookbook">
+    <div class="lookbook-sticky">
+      <div class="lb-hdr">
+        <div class="label-tag">Lookbook 2025</div>
+        <div class="lb-prog-wrap"><div class="lb-prog-bar" id="lbProg"></div></div>
+        <div class="lb-counter"><span id="lbCur">01</span> / 05</div>
+      </div>
+      <div class="lb-track" id="lbTrack">
+
+        <div class="lb-slide">
+          <div class="lb-img" style="background:linear-gradient(140deg,#0e0a06,#1a1006 50%,#080608)">
+            <img src="images/sable_lookbook_1.png" alt="Chapter I" loading="lazy">
+            <div class="lb-chapter">Chapter I</div>
+          </div>
+          <div class="lb-cap">
+            <div class="lb-n">01</div>
+            <h3 class="lb-title">The Darkness<br><em>Beckons</em></h3>
+            <p class="lb-desc">An ode to obsidian nights — coats that command rooms, silence that speaks volumes.</p>
+            <a href="#shop" class="lb-cta">Shop This Look →</a>
+          </div>
+        </div>
+
+        <div class="lb-slide">
+          <div class="lb-img" style="background:linear-gradient(140deg,#1a0c08,#2a140c 40%,#0c0808)">
+            <img src="images/sable_lookbook_2.png" alt="Chapter II" loading="lazy">
+            <div class="lb-chapter">Chapter II</div>
+          </div>
+          <div class="lb-cap">
+            <div class="lb-n">02</div>
+            <h3 class="lb-title">Rose Gold<br><em>Dreams</em></h3>
+            <p class="lb-desc">Liquid metal draped across the body like light at the edge of night.</p>
+            <a href="#shop" class="lb-cta">Shop This Look →</a>
+          </div>
+        </div>
+
+        <div class="lb-slide">
+          <div class="lb-img" style="background:linear-gradient(140deg,#0c0e14,#141824 40%,#080a10)">
+            <img src="images/sable_lookbook_3.png" alt="Chapter III" loading="lazy">
+            <div class="lb-chapter">Chapter III</div>
+          </div>
+          <div class="lb-cap">
+            <div class="lb-n">03</div>
+            <h3 class="lb-title">Silver<br><em>Lining</em></h3>
+            <p class="lb-desc">The metallic collection — where technology meets tailoring in a fusion of futures.</p>
+            <a href="#shop" class="lb-cta">Shop This Look →</a>
+          </div>
+        </div>
+
+        <div class="lb-slide">
+          <div class="lb-img" style="background:linear-gradient(140deg,#080808,#101010 40%,#060606)">
+            <img src="images/sable_lookbook_4.png" alt="Chapter IV" loading="lazy">
+            <div class="lb-chapter">Chapter IV</div>
+          </div>
+          <div class="lb-cap">
+            <div class="lb-n">04</div>
+            <h3 class="lb-title">Into<br><em>The Void</em></h3>
+            <p class="lb-desc">Absolute minimalism. Pieces so refined they transcend trend, existing purely as form.</p>
+            <a href="#shop" class="lb-cta">Shop This Look →</a>
+          </div>
+        </div>
+
+        <div class="lb-slide">
+          <div class="lb-img" style="background:linear-gradient(140deg,#100810,#180e18 40%,#0a060a)">
+            <img src="images/sable_lookbook_5.png" alt="Chapter V" loading="lazy">
+            <div class="lb-chapter">Chapter V</div>
+          </div>
+          <div class="lb-cap">
+            <div class="lb-n">05</div>
+            <h3 class="lb-title">Avant<br><em>Garde</em></h3>
+            <p class="lb-desc">Experimental silhouettes for the fearless. The future of couture, worn today.</p>
+            <a href="#shop" class="lb-cta">Shop This Look →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 3D PRODUCT SHOP ══════════════════════════════ -->
+  <section id="shop" class="section">
+    <div class="section-header reveal">
+      <div class="label-tag">The Collection</div>
+      <h2 class="section-title">Shop <em>Now</em></h2>
+    </div>
+    <div class="shop-filters reveal">
+      <div class="cat-filters" id="catFilters">
+        <button class="fil active" data-cat="all">All</button>
+        <button class="fil" data-cat="outerwear">Outerwear</button>
+        <button class="fil" data-cat="dresses">Dresses</button>
+        <button class="fil" data-cat="tops">Tops</button>
+        <button class="fil" data-cat="bottoms">Bottoms</button>
+        <button class="fil" data-cat="footwear">Footwear</button>
+      </div>
+      <div class="shop-right-filters">
+        <select class="sort-sel" id="sortSel">
+          <option value="default">Featured</option>
+          <option value="asc">Price: Low → High</option>
+          <option value="desc">Price: High → Low</option>
+          <option value="new">New First</option>
+        </select>
+        <div class="price-filter-wrap">
+          <span class="pf-label">Max: <span id="priceOut">₹80,000</span></span>
+          <input type="range" id="priceRange" min="10000" max="80000" step="1000" value="80000">
+        </div>
+      </div>
+    </div>
+    <div class="products-grid" id="productGrid"></div>
+    <div class="no-results" id="noResults">No pieces match this selection.</div>
+  </section>
+
+  <!-- ══ THE VAULT ═════════════════════════════════════ -->
+  <section id="vault" class="section">
+    <div class="vault-bg-art"></div>
+    <div class="vault-locked" id="vaultLocked">
+      <div class="vault-lock-icon reveal">
+        <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div class="lock-ring"></div>
+      </div>
+      <div class="label-tag reveal">Exclusive Access</div>
+      <h2 class="vault-title reveal">The<br><em>Vault</em></h2>
+      <p class="vault-sub reveal">Members-only drops. Unreleased pieces. Early access to the season's most coveted items.</p>
+      <div class="vault-form reveal">
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.4);margin-bottom:1rem;letter-spacing:0.1em;">Request access or enter your member code below</p>
+        <!-- Email capture -->
+        <div class="vault-input-row" id="vaultEmailRow">
+          <input type="email" id="vaultEmailInput" placeholder="your@email.com" autocomplete="email">
+          <button class="vault-submit" id="vaultEmailBtn" onclick="requestVaultAccess()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div style="color:rgba(255,255,255,0.3);font-size:0.7rem;margin:0.6rem 0;letter-spacing:0.15em;">— OR —</div>
+        <!-- Access code (existing) -->
+        <div class="vault-input-row">
+          <input type="password" id="vaultInput" placeholder="Enter Access Code" maxlength="20" autocomplete="off">
+          <button class="vault-submit" id="vaultSubmit">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="vault-hint">Demo code: <strong>SABLE25</strong></div>
+        <div class="vault-error" id="vaultError">Incorrect code. Access denied.</div>
+      </div>
+    </div>
+    <div class="vault-open" id="vaultOpen">
+      <div class="vo-header">
+        <div class="label-tag">Vault Collection</div>
+        <h2 class="vault-title">Welcome to<br><em>The Vault</em></h2>
+        <p class="vault-sub">Exclusive access granted. These pieces are not available to the public.</p>
+      </div>
+      <div class="vault-products" id="vaultProducts"></div>
+    </div>
+  </section>
+
+  <!-- ══ SOCIAL PROOF / REVIEWS ══════════════════════════ -->
+  <section id="reviews" class="section" style="background:var(--obsidian,#0a0a0a);">
+    <div style="max-width:1100px;margin:0 auto;padding:0 2rem;">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <div class="label-tag" style="justify-content:center;">Client Voices</div>
+        <h2 class="section-title">Worn with <em>Conviction</em></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;" class="reveal">
+        <!-- Review 1 -->
+        <div style="border:1px solid rgba(255,255,255,0.08);padding:2rem;position:relative;">
+          <div style="display:flex;gap:2px;margin-bottom:1rem;color:#b8943f;">★★★★★</div>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem;font-style:italic;">"The Noir Trench Coat is unlike anything I've owned. The weight of the fabric, the precision of the cut — it commands attention without asking for it."</p>
+          <div style="display:flex;align-items:center;gap:0.8rem;">
+            <img src="https://i.pravatar.cc/40?u=s1" alt="Aisha K." style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+            <div>
+              <div style="color:#fff;font-size:0.85rem;font-weight:500;">Aisha K.</div>
+              <div style="color:rgba(255,255,255,0.35);font-size:0.72rem;letter-spacing:0.1em;">Mumbai · Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+        <!-- Review 2 -->
+        <div style="border:1px solid rgba(255,255,255,0.08);padding:2rem;position:relative;">
+          <div style="display:flex;gap:2px;margin-bottom:1rem;color:#b8943f;">★★★★★</div>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem;font-style:italic;">"I've worn luxury labels from London to Paris. SABLE belongs in that conversation. The Obsidian Leather Jacket is a masterpiece of restraint."</p>
+          <div style="display:flex;align-items:center;gap:0.8rem;">
+            <img src="https://i.pravatar.cc/40?u=s2" alt="Rohan V." style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+            <div>
+              <div style="color:#fff;font-size:0.85rem;font-weight:500;">Rohan V.</div>
+              <div style="color:rgba(255,255,255,0.35);font-size:0.72rem;letter-spacing:0.1em;">Delhi · Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+        <!-- Review 3 -->
+        <div style="border:1px solid rgba(255,255,255,0.08);padding:2rem;position:relative;">
+          <div style="display:flex;gap:2px;margin-bottom:1rem;color:#b8943f;">★★★★☆</div>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem;font-style:italic;">"The packaging alone set the tone — matte black, silk ribbon, a handwritten note. The Crystal Pleated Skirt is otherworldly. Will order again."</p>
+          <div style="display:flex;align-items:center;gap:0.8rem;">
+            <img src="https://i.pravatar.cc/40?u=s3" alt="Priyanka S." style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+            <div>
+              <div style="color:#fff;font-size:0.85rem;font-weight:500;">Priyanka S.</div>
+              <div style="color:rgba(255,255,255,0.35);font-size:0.72rem;letter-spacing:0.1em;">Bangalore · Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Instagram-style proof strip -->
+      <div style="margin-top:3rem;text-align:center;" class="reveal">
+        <p style="color:rgba(255,255,255,0.3);font-size:0.7rem;letter-spacing:0.3em;margin-bottom:1.2rem;">AS WORN BY OUR COMMUNITY · #SABLECOUTURE</p>
+        <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=120&h=120&fit=crop" loading="lazy" style="width:80px;height:80px;object-fit:cover;filter:brightness(0.7);transition:filter 0.3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(0.7)'" alt="Community">
+          <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=120&h=120&fit=crop" loading="lazy" style="width:80px;height:80px;object-fit:cover;filter:brightness(0.7);transition:filter 0.3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(0.7)'" alt="Community">
+          <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=120&h=120&fit=crop" loading="lazy" style="width:80px;height:80px;object-fit:cover;filter:brightness(0.7);transition:filter 0.3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(0.7)'" alt="Community">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=120&h=120&fit=crop" loading="lazy" style="width:80px;height:80px;object-fit:cover;filter:brightness(0.7);transition:filter 0.3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(0.7)'" alt="Community">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=120&h=120&fit=crop" loading="lazy" style="width:80px;height:80px;object-fit:cover;filter:brightness(0.7);transition:filter 0.3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(0.7)'" alt="Community">
+          <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=120&h=120&fit=crop" loading="lazy" style="width:80px;height:80px;object-fit:cover;filter:brightness(0.7);transition:filter 0.3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(0.7)'" alt="Community">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ NEWSLETTER ════════════════════════════════════ -->
+  <section id="newsletter" class="section">
+    <div class="nl-inner reveal">
+      <div class="label-tag">The Inner Circle</div>
+      <h2 class="section-title">Stay in the<br><em>Shadows</em></h2>
+      <p class="nl-sub">First access to new drops, vault invitations, and private events.</p>
+      <form class="nl-form" id="nlForm">
+        <input type="email" class="nl-input" placeholder="Your email address" required>
+        <button type="submit" class="btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <div class="footer-logo">SABLE</div>
+        <p>Digital Couture for the exceptional few. Each piece crafted in darkness, worn with conviction.</p>
+        <div class="footer-socials">
+          <a href="#" class="fsoc">𝕏</a><a href="#" class="fsoc">ig</a>
+          <a href="#" class="fsoc">pt</a><a href="#" class="fsoc">in</a>
+        </div>
+      </div>
+      <div class="footer-nav-col">
+        <div class="fn-group">
+          <div class="fn-title">Explore</div>
+          <a href="#">New Arrivals</a><a href="#">The Vault</a>
+          <a href="#">Lookbook</a><a href="#">Sale</a>
+        </div>
+        <div class="fn-group">
+          <div class="fn-title">Support</div>
+          <a href="#">Sizing Guide</a><a href="#">Shipping</a>
+          <a href="#">Returns</a><a href="#">Contact</a>
+        </div>
+        <div class="fn-group">
+          <div class="fn-title">About</div>
+          <a href="#">Our Story</a><a href="#">Atelier</a>
+          <a href="#">Sustainability</a><a href="#">Press</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SABLE. All rights reserved.</span>
+      <div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+    </div>
+  </footer>
+
+  <!-- ══ CART DRAWER ═══════════════════════════════════ -->
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cd-head">
+      <div class="cd-title">Cart <span id="cdCount"></span></div>
+      <button class="cd-close" id="cartClose">✕</button>
+    </div>
+    <div class="cd-body" id="cdBody">
+      <div class="cd-empty">
+        <div class="cd-empty-icon">◈</div>
+        <p>Your cart is a void.<br>Fill it with something extraordinary.</p>
+      </div>
+    </div>
+    <div class="cd-foot">
+      <div class="cd-total-row"><span>Subtotal</span><span id="cdTotal">₹0</span></div>
+      <p class="cd-ship-note">Complimentary global shipping on all orders</p>
+      <button class="btn-primary full-w" id="checkoutBtn">Proceed to Checkout</button>
+      <button class="btn-ghost full-w" id="contShop" style="margin-top:.6rem">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- ══ WISHLIST DRAWER ═══════════════════════════════ -->
+  <div class="cart-drawer wishlist-drawer" id="wishlistDrawer">
+    <div class="cd-head">
+      <div class="cd-title">Wishlist <span id="wdCount"></span></div>
+      <button class="cd-close" id="wishlistClose">✕</button>
+    </div>
+    <div class="cd-body" id="wdBody">
+      <div class="cd-empty">
+        <div class="cd-empty-icon">♡</div>
+        <p>Your wishlist is empty.<br>Save pieces for later.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ QUICK VIEW MODAL ═════════════════════════════ -->
+  <div class="quick-view-modal" id="quickView">
+    <button class="qv-close" id="qvClose">✕</button>
+    <div class="qv-content">
+      <div class="qv-left">
+        <img src="" alt="" id="qvImg">
+      </div>
+      <div class="qv-right">
+        <div class="label-tag" id="qvCat">Category</div>
+        <h2 class="qv-title" id="qvTitle">Product Name</h2>
+        <div class="qv-price" id="qvPrice">₹0</div>
+        <div class="qv-desc">Crafted with obsessive attention to detail. This piece is cut to embody the dark luxury aesthetic of SABLE. Limited availability.</div>
+        
+        <div class="qv-sizes">
+          <div class="qvs-label">Select Size</div>
+          <div class="qvs-options" id="qvSizeOptions">
+            <button class="qv-sz active" data-sz="S">S</button>
+            <button class="qv-sz" data-sz="M">M</button>
+            <button class="qv-sz" data-sz="L">L</button>
+            <button class="qv-sz qv-atelier" data-sz="Atelier Custom">Atelier Custom</button>
+          </div>
+        </div>
+
+        <div class="qv-sizes" id="qvColorSection">
+          <div class="qvs-label">Colour Variant</div>
+          <div class="qvs-options" id="qvColorOptions"></div>
+        </div>
+
+        <button class="btn-primary full-w mag-btn" id="qvAddBtn" data-id="">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CHECKOUT MODAL ═══════════════════════════════ -->
+  <div class="checkout-modal" id="checkoutModal">
+    <button class="co-close" id="coClose">✕</button>
+    <div class="co-inner">
+      <div class="co-steps">
+        <div class="co-step active" id="st1">1. Shipping</div>
+        <div class="co-step" id="st2">2. Payment</div>
+        <div class="co-step" id="st3">3. Confirmed</div>
+      </div>
+      
+      <div class="co-panes">
+        <!-- Step 1: Shipping -->
+        <div class="co-pane active" id="pane1">
+          <h3 class="co-title">Shipping Details</h3>
+          <div class="co-form">
+            <input type="text" class="co-input" placeholder="Full Name" value="Demo User">
+            <input type="text" class="co-input" placeholder="Delivery Address" value="123 Void Street">
+            <input type="email" class="co-input" placeholder="Email Address" value="vip@sable.couture">
+            <button class="btn-primary full-w" id="coNextBtn">Continue to Payment</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Payment (Razorpay-style) -->
+        <div class="co-pane" id="pane2">
+          <h3 class="co-title">Secure Payment</h3>
+
+          <!-- Razorpay payment method tabs -->
+          <div class="rzp-tabs" id="rzpTabs">
+            <button class="rzp-tab active" data-pane="rzp-card" onclick="switchCoPayMethod(this)">
+              <i class="fas fa-credit-card"></i> Card
+            </button>
+            <button class="rzp-tab" data-pane="rzp-upi" onclick="switchCoPayMethod(this)">
+              <i class="fas fa-mobile-alt"></i> UPI
+            </button>
+            <button class="rzp-tab" data-pane="rzp-nb" onclick="switchCoPayMethod(this)">
+              <i class="fas fa-university"></i> Net Banking
+            </button>
+            <button class="rzp-tab" data-pane="rzp-wallet" onclick="switchCoPayMethod(this)">
+              <i class="fas fa-wallet"></i> Wallet
+            </button>
+          </div>
+
+          <!-- Card pane -->
+          <div class="rzp-pane-co active" id="rzp-card">
+            <div class="co-form" style="gap:0.8rem;">
+              <input type="text" class="co-input" placeholder="Card Number" value="4111 1111 1111 1111">
+              <div style="display:flex;gap:0.8rem;">
+                <input type="text" class="co-input" placeholder="MM / YY" value="12 / 26">
+                <input type="text" class="co-input" placeholder="CVV" value="•••">
+              </div>
+              <input type="text" class="co-input" placeholder="Name on Card" value="Demo User">
+            </div>
+          </div>
+
+          <!-- UPI pane -->
+          <div class="rzp-pane-co" id="rzp-upi">
+            <div class="co-form" style="gap:0.8rem;">
+              <input type="text" class="co-input" placeholder="Enter UPI ID" value="customer@okaxis">
+              <p style="font-size:0.68rem;color:var(--w35);margin-top:-0.4rem;">e.g. name@okaxis, name@ybl</p>
+            </div>
+          </div>
+
+          <!-- Net Banking pane -->
+          <div class="rzp-pane-co" id="rzp-nb">
+            <div class="rzp-bank-grid-co">
+              <div class="rzp-bank-co" onclick="this.classList.toggle('sel')">SBI</div>
+              <div class="rzp-bank-co" onclick="this.classList.toggle('sel')">HDFC</div>
+              <div class="rzp-bank-co" onclick="this.classList.toggle('sel')">ICICI</div>
+              <div class="rzp-bank-co" onclick="this.classList.toggle('sel')">Axis Bank</div>
+              <div class="rzp-bank-co" onclick="this.classList.toggle('sel')">Kotak</div>
+              <div class="rzp-bank-co" onclick="this.classList.toggle('sel')">PNB</div>
+            </div>
+          </div>
+
+          <!-- Wallet pane -->
+          <div class="rzp-pane-co" id="rzp-wallet">
+            <div class="rzp-wallet-grid-co">
+              <div class="rzp-wallet-co" onclick="this.classList.toggle('sel')"><i class="fas fa-phone"></i> PhonePe</div>
+              <div class="rzp-wallet-co" onclick="this.classList.toggle('sel')"><i class="fas fa-bolt"></i> Paytm</div>
+              <div class="rzp-wallet-co" onclick="this.classList.toggle('sel')"><i class="fab fa-amazon-pay"></i> Amazon Pay</div>
+              <div class="rzp-wallet-co" onclick="this.classList.toggle('sel')"><i class="fas fa-mobile-alt"></i> MobiKwik</div>
+            </div>
+          </div>
+
+          <button class="btn-primary full-w" id="coPayBtn" style="margin-top:1.2rem;">Pay Now <span id="coPayAmt"></span></button>
+          <p style="font-size:0.65rem;color:var(--w35);text-align:center;margin-top:0.6rem;">
+            <i class="fas fa-lock" style="color:#22c55e;"></i> Secured by Razorpay · 256-bit SSL
+          </p>
+          <button class="btn-ghost full-w" id="coBackBtn" style="margin-top:0.5rem">Back</button>
+        </div>
+
+        <!-- Step 3: Success -->
+        <div class="co-pane co-success" id="pane3">
+          <div class="co-check">◈</div>
+          <h3 class="co-title">Order Confirmed</h3>
+          <p class="co-sub">Your pieces will be prepared by our atelier. A confirmation has been sent to your email.</p>
+          <button class="btn-ghost" id="coDoneBtn">Return to Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SEARCH OVERLAY ════════════════════════════════ -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="so-head">
+      <input type="text" class="so-input" id="soInput" placeholder="Search the collection..." autocomplete="off">
+      <button class="so-close" id="searchClose">✕</button>
+    </div>
+    <div class="so-results" id="soResults">
+      <div class="so-empty">Begin typing to discover...</div>
+    </div>
+  </div>
+
+  <!-- ══ AI STYLIST ════════════════════════════════════ -->
+  <button class="stylist-fab" id="stylistBtn">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>AI Stylist</span>
+  </button>
+
+  <div class="stylist-panel" id="stylistPanel">
+    <div class="sp-head">
+      <div class="sp-avatar">◈</div>
+      <div class="sp-meta">
+        <div class="sp-name">SABLE Stylist</div>
+        <div class="sp-online"><span></span> Online</div>
+      </div>
+      <button class="sp-x" id="stylistClose">✕</button>
+    </div>
+    <div class="sp-msgs" id="spMsgs">
+      <div class="sp-msg bot">
+        <div class="sp-bubble">Hello. I'm your personal SABLE stylist. Describe an occasion, mood, or style direction and I'll curate a look for you.</div>
+      </div>
+    </div>
+    <div class="sp-chips" id="spChips">
+      <button class="sp-chip" data-q="formal evening">Formal Evening</button>
+      <button class="sp-chip" data-q="minimal casual">Minimal</button>
+      <button class="sp-chip" data-q="new arrivals">New Arrivals</button>
+      <button class="sp-chip" data-q="avant garde">Avant Garde</button>
+    </div>
+    <div class="sp-row">
+      <input type="text" class="sp-input" id="spInput" placeholder="Describe your style…" autocomplete="off">
+      <button class="sp-send" id="spSend">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
